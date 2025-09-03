@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Panel de Gestión</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <style>
+        /* Fondo de pantalla */
+        body {
+            background-image: url('/images/index.jpg'); /* Imagen dentro de static/images */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 40px;
+        }
+
+        /* Contenedor central */
+        .contenedor {
+            text-align: center;
+            margin-top: 100px;
+            background-color: rgba(255, 255, 255, 0.5); /* Fondo semitransparente */
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .contenedor h1 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        /* Botones grandes estilo moderno */
+        .botones a.button {
+            padding: 20px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .botones a.button:hover {
+            transform: translateY(-3px);
+            background-color: #0056b3;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Bienvenido al Panel de Gestión</h1>
+        <div class="botones">
+            <a href="/empresas" class="button">Gestión de Empresas</a>
+            <a href="/clientes" class="button">Gestión de Clientes</a>
+            <a href="/articulos" class="button">Gestión de Articulos</a>
+        </div>
+    </div>
+</body>
+</html>

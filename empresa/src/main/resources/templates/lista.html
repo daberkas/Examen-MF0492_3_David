@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Empresas</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('/images/lista.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Contenedor central */
+        .contenedor {
+            text-align: center;
+            margin: 50px auto;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.6); /* Fondo semitransparente */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .contenedor h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #222;
+        }
+
+        .contenedor table {
+            margin-top: 20px;
+        }
+
+        .volver {
+            margin-top: 30px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h1>Empresas</h1>
+
+        <!-- Botón Nueva Empresa -->
+        <a href="/empresas/nueva" class="button" style="margin-bottom: 20px; display: inline-block;">
+            + Nueva Empresa
+        </a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="empresa : ${empresas}">
+                    <td th:text="${empresa.nombre}"></td>
+                    <td th:text="${empresa.direccion}"></td>
+                    <td th:text="${empresa.telefono}"></td>
+                    <td th:text="${empresa.email}"></td>
+                    <td>
+                        <a th:href="@{'/empresas/editar/' + ${empresa.id}}" class="button">Editar</a>
+                        <a th:href="@{'/empresas/eliminar/' + ${empresa.id}}" class="button" style="background-color: #dc3545;">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Botón Volver al inicio -->
+        <div class="volver">
+            <a href="/" class="button">← Volver al inicio</a>
+        </div>
+    </div>
+
+</body>
+</html>
